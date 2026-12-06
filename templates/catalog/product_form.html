@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block title %}Add Product | Smart Inventory{% endblock %}
+
+{% block content %}
+  <div class="page-header">
+    <h1>Add Product</h1>
+    <a class="btn" href="{% url 'product_list' %}">Back to Products</a>
+  </div>
+
+  <div class="card">
+    <form method="POST">
+      {% csrf_token %}
+      {% for field in form %}
+        <div class="form-group">
+          <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+          {{ field }}
+          {% if field.errors %}
+            <small class="alert error">{{ field.errors|striptags }}</small>
+          {% endif %}
+        </div>
+      {% endfor %}
+      <button type="submit" class="btn">Save Product</button>
+    </form>
+  </div>
+{% endblock %}

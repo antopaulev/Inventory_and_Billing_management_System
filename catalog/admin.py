@@ -4,5 +4,5 @@ from .models import Product
 
 @admin.register(Product)
 class ProductAdmin(admin.ModelAdmin):
-    list_display = ('name', 'sku', 'unit_price', 'stock_quantity', 'recorder_level', 'updated_at')
+    list_display = ('name', 'sku', 'unit_price', 'stock_quantity', 'reorder_level', 'updated_at')
     search_fields = ("name", "sku")

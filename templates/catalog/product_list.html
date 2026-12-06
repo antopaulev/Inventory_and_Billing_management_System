@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %}Products | Smart Inventory{% endblock %}
+
+{% block content %}
+  <div class="page-header">
+    <div>
+      <h1>Inventory Products</h1>
+      <p>Low-stock alerts: <strong>{{ low_stock_count }}</strong></p>
+    </div>
+    <a class="btn" href="{% url 'product_add' %}">+ Add Product</a>
+  </div>
+
+  <div class="card">
+    <table>
+      <thead>
+        <tr>
+          <th>SKU</th>
+          <th>Product Name</th>
+          <th>Unit Price (INR)</th>
+          <th>Stock Qty</th>
+          <th>Reorder Level</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for product in products %}
+          <tr class="{% if product.is_low_stock %}row-low{% endif %}">
+            <td>{{ product.sku }}</td>
+            <td>{{ product.name }}</td>
+            <td>₹{{ product.unit_price }}</td>
+            <td>{{ product.stock_quantity }}</td>
+            <td>{{ product.reorder_level }}</td>
+            <td>
+              {% if product.is_low_stock %}
+                <span class="badge badge-low">Low Stock</span>
+              {% else %}
+                <span class="badge badge-ok">In Stock</span>
+              {% endif %}
+            </td>
+          </tr>
+        {% empty %}
+          <tr>
+            <td colspan="6">No products yet. Add your first product to get started.</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% endblock %}
