@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Create Bill | Smart Inventory{% endblock %}
+
+{% block content %}
+  <div class="page-header">
+    <h1>Create New Bill</h1>
+    <a class="btn" href="{% url 'invoice_list' %}">All Invoices</a>
+  </div>
+
+  <div class="card">
+    <form method="POST" id="billing-form">
+      {% csrf_token %}
+
+      <div class="form-group">
+        <label for="customer_name">Customer Name</label>
+        <input
+          type="text"
+          id="customer_name"
+          name="customer_name"
+          placeholder="e.g., Rohan Kulkarni"
+          required
+        />
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Product</th>
+            <th>Available</th>
+            <th>Unit Price</th>
+            <th>Quantity</th>
+            <th>Line Total</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="items-tbody"></tbody>
+      </table>
+
+      <div style="margin-top: 14px; display: flex; justify-content: space-between; align-items: center;">
+        <button type="button" class="btn" id="add-row-btn">+ Add Item Row</button>
+        <div>
+          <strong>Grand Total: <span id="grand-total">₹0.00</span></strong>
+        </div>
+      </div>
+
+      <div style="margin-top: 22px;">
+        <button type="submit" class="btn">Generate Bill &amp; Deduct Stock</button>
+      </div>
+    </form>
+  </div>
+
+  <template id="row-template">
+    <tr class="item-row">
+      <td>
+        <select name="product_id" class="product-select" required style="padding: 8px; width: 100%;">
+          <option value="">-- Select Product --</option>
+          {% for product in products %}
+            <option
+              value="{{ product.id }}"
+              data-price="{{ product.unit_price }}"
+              data-stock="{{ product.stock_quantity }}"
+            >
+              {{ product.name }} ({{ product.sku }})
+            </option>
+          {% endfor %}
+        </select>
+      </td>
+      <td class="avail-stock">-</td>
+      <td class="unit-price">₹0.00</td>
+      <td>
+        <input
+          type="number"
+          name="quantity"
+          class="qty-input"
+          min="1"
+          value="1"
+          required
+          style="padding: 8px; width: 90px;"
+        />
+      </td>
+      <td class="line-total">₹0.00</td>
+      <td>
+        <button type="button" class="remove-row-btn" style="padding: 6px 10px; cursor: pointer;">X</button>
+      </td>
+    </tr>
+  </template>
+{% endblock %}
+
+{% block scripts %}
+  <script src="{% static 'js/billing.js' %}"></script>
+{% endblock %}

@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}{{ invoice.invoice_number }} | Smart Inventory{% endblock %}
+
+{% block content %}
+  <div class="page-header">
+    <div>
+      <h1>Invoice {{ invoice.invoice_number }}</h1>
+      <p>Customer: <strong>{{ invoice.customer_name }}</strong> | Date: {{ invoice.created_at|date:"d M Y, h:i A" }}</p>
+    </div>
+    <a class="btn" href="{% url 'invoice_list' %}">Back to Invoices</a>
+  </div>
+
+  <div class="card">
+    <table>
+      <thead>
+        <tr>
+          <th>Product</th>
+          <th>Quantity</th>
+          <th>Unit Price</th>
+          <th>Line Total</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in invoice.items.all %}
+          <tr>
+            <td>{{ item.product.name }} ({{ item.product.sku }})</td>
+            <td>{{ item.quantity }}</td>
+            <td>₹{{ item.unit_price }}</td>
+            <td>₹{{ item.line_total }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    <div style="margin-top: 18px; text-align: right;">
+      <h3>Grand Total: ₹{{ invoice.total_amount }}</h3>
+    </div>
+  </div>
+{% endblock %}
